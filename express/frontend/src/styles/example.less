@@ -1,0 +1,199 @@
+// Less样式示例文件
+// 展示如何在Vue组件中使用Less
+
+@import './variables.less';
+@import './mixins.less';
+
+// 示例：使用Less变量和混合宏
+.example-container {
+    padding: @spacing-lg;
+    background: @bg-color;
+    border-radius: @border-radius-lg;
+
+    // 使用混合宏
+    .card-style();
+
+    // 嵌套规则
+    .example-title {
+        font-size: @font-size-xxl;
+        color: @text-color;
+        margin-bottom: @spacing-md;
+
+        // 伪类
+        &:hover {
+            color: @primary-color;
+        }
+    }
+
+    .example-content {
+        p {
+            font-size: @font-size-base;
+            line-height: 1.6;
+            color: @text-color-secondary;
+            margin-bottom: @spacing-sm;
+        }
+    }
+
+    // 使用按钮混合宏
+    .example-button {
+        .button-style(@primary-color, #ffffff);
+        margin-top: @spacing-md;
+    }
+
+    // 响应式设计
+    @media (max-width: @breakpoint-md) {
+        padding: @spacing-md;
+
+        .example-title {
+            font-size: @font-size-xl;
+        }
+    }
+}
+
+// 渐变背景示例
+.gradient-header {
+    .gradient-background(@primary-color, #764ba2);
+    padding: @spacing-xl;
+    color: #ffffff;
+
+    h1 {
+        font-size: @font-size-xxxl;
+        margin: 0;
+    }
+}
+
+// 卡片网格示例
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: @spacing-lg;
+    margin: @spacing-xl 0;
+
+    .card {
+        .card-style();
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: @border-radius @border-radius 0 0;
+        }
+
+        .card-body {
+            padding: @spacing-lg;
+
+            .card-title {
+                font-size: @font-size-lg;
+                font-weight: @font-weight-semibold;
+                color: @text-color;
+                margin-bottom: @spacing-sm;
+
+                .text-overflow();
+            }
+
+            .card-text {
+                font-size: @font-size-sm;
+                color: @text-color-secondary;
+
+                .text-overflow-multiline(3);
+            }
+        }
+    }
+}
+
+// 表单样式示例
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: @spacing-xl;
+
+    .form-group {
+        margin-bottom: @spacing-lg;
+
+        label {
+            display: block;
+            font-weight: @font-weight-medium;
+            color: @text-color;
+            margin-bottom: @spacing-sm;
+        }
+
+        input,
+        textarea,
+        select {
+            .input-style();
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+    }
+
+    .form-button {
+        .button-style();
+        width: 100%;
+    }
+}
+
+// 加载动画示例
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid @primary-color;
+    border-radius: 50%;
+    .pulse(1s);
+}
+
+// 标签样式示例
+.tag {
+    display: inline-block;
+    padding: @spacing-xs @spacing-sm;
+    background: @bg-color-light;
+    color: @text-color-secondary;
+    border-radius: @border-radius-full;
+    font-size: @font-size-sm;
+    margin-right: @spacing-xs;
+    margin-bottom: @spacing-xs;
+    transition: @transition-base;
+
+    &:hover {
+        background: @primary-color;
+        color: #ffffff;
+    }
+
+    &.tag-primary {
+        background: @primary-color;
+        color: #ffffff;
+    }
+
+    &.tag-success {
+        background: @success-color;
+        color: #ffffff;
+    }
+
+    &.tag-warning {
+        background: @warning-color;
+        color: #ffffff;
+    }
+
+    &.tag-error {
+        background: @error-color;
+        color: #ffffff;
+    }
+}
+
+// 徽章样式示例
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background: @error-color;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: @font-size-xs;
+    font-weight: @font-weight-bold;
+}

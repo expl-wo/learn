@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        Function.prototype.hycall = function () {
+            console.log("原型链调用了");
+        }
+
+        function foo() {
+            console.log("foo函数调用了");
+        }
+
+        foo.hycall() //原型链调用了
+        
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="个人博客 - 分享技术文章、生活感悟和学习心得"
+    />
+    <meta name="keywords" content="个人博客,技术文章,前端开发,编程,生活感悟" />
+    <meta name="author" content="博主姓名" />
+    <title>博客</title>
+    <link rel="stylesheet" href="/stylesheets/blog.css" />
+  </head>
+
+  <body>
+    <!-- 页面头部 -->
+    <header>
+      <div class="header-content">
+        <h1>我的个人博客</h1>
+        <p>分享技术文章、生活感悟和学习心得</p>
+      </div>
+    </header>
+
+    <!-- 导航菜单 -->
+    <nav role="navigation" aria-label="主导航">
+      <ul>
+        <li><a href="#home" aria-current="page">首页</a></li>
+        <li><a href="/dataView">文章</a></li>
+        <!-- <li><a href="#articles">文章</a></li> -->
+        <li><a href="#categories">分类</a></li>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#contact">联系我</a></li>
+      </ul>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <div class="container">
+      <!-- 文章列表 -->
+      <main role="main">
+        <section id="articles" aria-labelledby="articles-heading">
+          <h2 id="articles-heading" class="sr-only">最新文章</h2>
+
+          <article>
+            <header>
+              <h2><a href="#article1">深入理解JavaScript异步编程</a></h2>
+              <div class="article-meta">
+                <time datetime="2024-01-15">2024年1月15日</time>
+                <span class="category">前端开发</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </header>
+            <p>
+              异步编程是JavaScript中的核心概念之一。本文将深入探讨Promise、async/await等异步编程模式，
+              帮助你更好地理解和处理JavaScript中的异步操作。我们将从回调函数开始，逐步介绍现代JavaScript
+              中处理异步操作的最佳实践...
+            </p>
+            <footer>
+              <a
+                href="#article1"
+                class="read-more"
+                aria-label="阅读完整文章：深入理解JavaScript异步编程"
+                >阅读更多</a
+              >
+            </footer>
+          </article>
+
+          <article>
+            <header>
+              <h2><a href="#article2">CSS Grid布局完全指南</a></h2>
+              <div class="article-meta">
+                <time datetime="2024-01-10">2024年1月10日</time>
+                <span class="category">前端开发</span>
+                <span class="tag">CSS</span>
+              </div>
+            </header>
+            <p>
+              CSS Grid是现代网页布局的强大工具。在这篇文章中，我们将全面介绍CSS
+              Grid的各种特性和用法，
+              包括网格容器、网格项目、网格线等概念。通过实际例子，你将学会如何使用Grid创建复杂而灵活的页面布局...
+            </p>
+            <footer>
+              <a
+                href="#article2"
+                class="read-more"
+                aria-label="阅读完整文章：CSS Grid布局完全指南"
+                >阅读更多</a
+              >
+            </footer>
+          </article>
+
+          <article>
+            <header>
+              <h2><a href="#article3">Vue 3组合式API实战经验分享</a></h2>
+              <div class="article-meta">
+                <time datetime="2024-01-05">2024年1月5日</time>
+                <span class="category">前端开发</span>
+                <span class="tag">Vue.js</span>
+              </div>
+            </header>
+            <p>
+              Vue
+              3引入的组合式API为我们提供了更灵活的代码组织方式。本文将分享在实际项目中使用组合式API的经验，
+              包括如何合理使用ref、reactive、computed等API，以及如何构建可复用的组合式函数...
+            </p>
+            <footer>
+              <a
+                href="#article3"
+                class="read-more"
+                aria-label="阅读完整文章：Vue 3组合式API实战经验分享"
+                >阅读更多</a
+              >
+            </footer>
+          </article>
+
+          <article>
+            <header>
+              <h2><a href="#article4">前端性能优化最佳实践</a></h2>
+              <div class="article-meta">
+                <time datetime="2023-12-28">2023年12月28日</time>
+                <span class="category">性能优化</span>
+                <span class="tag">优化</span>
+              </div>
+            </header>
+            <p>
+              网页性能直接影响用户体验和SEO排名。本文总结了前端性能优化的各种技巧和最佳实践，
+              包括资源加载优化、代码分割、图片优化、缓存策略等方面的内容，帮助你构建更快速的Web应用...
+            </p>
+            <footer>
+              <a
+                href="#article4"
+                class="read-more"
+                aria-label="阅读完整文章：前端性能优化最佳实践"
+                >阅读更多</a
+              >
+            </footer>
+          </article>
+        </section>
+      </main>
+
+      <!-- 侧边栏 -->
+      <aside role="complementary">
+        <!-- 个人信息 -->
+        <section
+          class="sidebar-section profile"
+          aria-labelledby="profile-heading"
+        >
+          <h3 id="profile-heading">关于博主</h3>
+          <img
+            src="https://picsum.photos/seed/avatar/100/100.jpg"
+            alt="博主头像"
+            class="profile-avatar"
+          />
+          <h4>张三</h4>
+          <p>
+            热爱编程的前端开发者，专注于Web技术学习和分享。
+            喜欢探索新技术，致力于写出优雅高效的代码。
+          </p>
+        </section>
+
+        <!-- 文章分类 -->
+        <section class="sidebar-section" aria-labelledby="categories-heading">
+          <h3 id="categories-heading">文章分类</h3>
+          <ul>
+            <li><a href="#frontend">前端开发 (15)</a></li>
+            <li><a href="#backend">后端技术 (8)</a></li>
+            <li><a href="#performance">性能优化 (6)</a></li>
+            <li><a href="#tools">开发工具 (4)</a></li>
+            <li><a href="#life">生活感悟 (3)</a></li>
+          </ul>
+        </section>
+
+        <!-- 热门标签 -->
+        <section class="sidebar-section" aria-labelledby="tags-heading">
+          <h3 id="tags-heading">热门标签</h3>
+          <ul>
+            <li><a href="#javascript">JavaScript</a></li>
+            <li><a href="#vue">Vue.js</a></li>
+            <li><a href="#css">CSS</a></li>
+            <li><a href="#html">HTML</a></li>
+            <li><a href="#nodejs">Node.js</a></li>
+            <li><a href="#webpack">Webpack</a></li>
+          </ul>
+        </section>
+
+        <!-- 最新评论 -->
+        <section class="sidebar-section" aria-labelledby="comments-heading">
+          <h3 id="comments-heading">最新评论</h3>
+          <ul>
+            <li>
+              <a href="#comment1">李四：这篇文章写得很好，学到了很多！</a>
+            </li>
+            <li><a href="#comment2">王五：请问有相关的源码吗？</a></li>
+            <li><a href="#comment3">赵六：期待更多关于Vue 3的文章</a></li>
+          </ul>
+        </section>
+
+        <!-- 友情链接 -->
+        <section class="sidebar-section" aria-labelledby="links-heading">
+          <h3 id="links-heading">友情链接</h3>
+          <ul>
+            <li>
+              <a
+                href="https://developer.mozilla.org"
+                target="_blank"
+                rel="noopener"
+                >MDN Web Docs</a
+              >
+            </li>
+            <li>
+              <a href="https://github.com" target="_blank" rel="noopener"
+                >GitHub</a
+              >
+            </li>
+            <li>
+              <a href="https://stackoverflow.com" target="_blank" rel="noopener"
+                >Stack Overflow</a
+              >
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <!-- 页脚 -->
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="#privacy">隐私政策</a>
+          <a href="#terms">使用条款</a>
+          <a href="#sitemap">网站地图</a>
+          <a href="#rss">RSS订阅</a>
+        </div>
+        <p>&copy; 2024 我的个人博客. 保留所有权利.</p>
+        <p>用 <span aria-label="爱心">❤️</span> 制作</p>
+      </div>
+    </footer>
+
+    <script src="/javascripts/blog.js"></script>
+  </body>
+</html>

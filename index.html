@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // const promise = new Promise((resolve, reject) => {
+        //     setTimeout(() => {
+        //         console.log('promise')
+        //         resolve(100)
+        //     }, 1000);
+        // })
+        // promise.then(res => {
+        //     console.log(res)
+        // }).catch(error => {
+        //     console.log(error)
+        // })
+        // console.log(promise)
+
+        const PROMISE_STATUS_PENDING = 'pending'
+        const PROMISE_STATUS_FULFILLED = 'fulfilled'
+        const PROMISE_STATUS_REJECTED = 'rejected'
+        class CustomPromise {
+
+            constructor(callBack) {
+                this.status = PROMISE_STATUS_PENDING
+                const resolve = (result) => {
+                    if (this.status === PROMISE_STATUS_PENDING) {
+                        this.status = PROMISE_STATUS_FULFILLED
+                        this.result = result
+                        console.log("resolve被调用", result)
+                        queueMicrotask(() => { // 
+                            this.onFulfilled()
+                        })
+                    }
+                }
+
+                const reject = (error) => {
+                    if (this.status === PROMISE_STATUS_PENDING) {
+                        this.status = PROMISE_STATUS_REJECTED
+                        this.error = error
+                        queueMicrotask(() => {
+                            this.onRejected()
+                        })
+                        console.log("reject被调用", error)
+                    }
+                }
+                callBack(resolve, reject)
+            }
+
+            then(onFulfilled, onRejected) {
+                this.onFulfilled = onFulfilled
+                this.onRejected = onRejected
+            }
+        }
+
+        const customPromise = new CustomPromise((resolve, reject) => {
+            // setTimeout(() => {
+            console.log('customPromise')
+            resolve(1000)
+            // reject({
+            //     msg: 'error message'
+            // })
+            // }, 0);
+        })
+
+        customPromise.then(res => {
+            console.log('then调用1', res)
+        }, error => {
+            console.log('then调用', error)
+        })
+        customPromise.then(res => {
+            console.log('then调用2', res)
+        }, error => {
+            console.log('then调用', error)
+        })
+
+
+
+        const endTime = addMinutesToTime('2025-10-24 10:56:20');
+        console.log(endTime, 'endTime')
+
+        function addMinutesToTime(timeString) {
+            // 解析输入字符串为Date对象
+            const date = new Date(timeString);
+
+            // 检查日期是否有效
+            if (isNaN(date.getTime())) {
+                throw new Error("无效的时间格式，请输入'yyyy-MM-dd hh:mm:ss'等标准格式");
+            }
+
+            // 添加5分钟（300,000毫秒）
+            date.setTime(date.getTime() + 5 * 60 * 1000);
+
+            // 格式化为字符串：确保年为4位、月日时分秒为两位数
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0"); // 月份从0开始，需加1
+            const day = String(date.getDate()).padStart(2, "0");
+            const hours = String(date.getHours()).padStart(2, "0");
+            const minutes = String(date.getMinutes()).padStart(2, "0");
+            const seconds = String(date.getSeconds()).padStart(2, "0");
+
+            return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+        }
+    </script>
+</body>
+
+</html>

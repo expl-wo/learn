@@ -1,0 +1,329 @@
+// Less混合宏定义文件
+
+// 现代玻璃态效果
+.glass-effect() {
+    background: @glass-bg-light;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid @glass-border;
+    box-shadow: @glass-shadow;
+}
+
+// 现代卡片样式
+.modern-card(@padding: 2rem) {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: @border-radius-lg;
+    padding: @padding;
+    box-shadow: @shadow-md;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    &:hover {
+        box-shadow: @shadow-lg;
+        transform: translateY(-8px) scale(1.02);
+    }
+}
+
+// 现代渐变背景
+.modern-gradient(@gradient: @gradient-primary) {
+    background: @gradient;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+        animation: shimmer 8s infinite linear;
+        pointer-events: none;
+    }
+}
+
+// 霓虹发光效果
+.neon-glow(@color: @primary-color) {
+    box-shadow: 0 0 10px @color,
+                0 0 20px @color,
+                0 0 30px @color,
+                0 0 40px @color;
+    transition: all 0.3s ease;
+
+    &:hover {
+        box-shadow: 0 0 20px @color,
+                    0 0 40px @color,
+                    0 0 60px @color,
+                    0 0 80px @color;
+    }
+}
+
+// 悬浮动画
+.floating(@duration: 3s) {
+    animation: floating @duration ease-in-out infinite;
+}
+
+// 脉冲发光动画
+.pulse-glow(@color: @primary-color, @duration: 2s) {
+    animation: pulse-glow @duration ease-in-out infinite;
+}
+
+// 网格背景图案
+.grid-pattern(@color: rgba(255, 255, 255, 0.1)) {
+    background-image:
+        linear-gradient(@color 1px, transparent 1px),
+        linear-gradient(90deg, @color 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+// 波点背景图案
+.dot-pattern(@color: rgba(255, 255, 255, 0.2)) {
+    background-image: radial-gradient(@color 2px, transparent 2px);
+    background-size: 30px 30px;
+}
+
+// 清除浮动
+.clearfix() {
+    &::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+}
+
+// 文本溢出省略
+.text-overflow() {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// 多行文本溢出省略
+.text-overflow-multiline(@lines: 2) {
+    display: -webkit-box;
+    -webkit-line-clamp: @lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// 居中对齐
+.center-flex() {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// 绝对定位居中
+.absolute-center() {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+// 按钮样式
+.button-style(@bg-color: #667eea, @text-color: #ffffff) {
+    background-color: @bg-color;
+    color: @text-color;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: darken(@bg-color, 10%);
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+// 卡片样式
+.card-style(@padding: 1.5rem, @shadow: 0 2px 8px rgba(0, 0, 0, 0.1)) {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: @padding;
+    box-shadow: @shadow;
+    transition: all 0.3s ease;
+
+    &:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        transform: translateY(-4px);
+    }
+}
+
+// 输入框样式
+.input-style() {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+
+    &:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    &:disabled {
+        background-color: #f5f5f5;
+        cursor: not-allowed;
+    }
+}
+
+// 响应式断点
+.responsive(@breakpoint, @rules) {
+    @media (min-width: @breakpoint) {
+        @rules();
+    }
+}
+
+// 渐变背景
+.gradient-background(@start-color, @end-color, @direction: 135deg) {
+    background: linear-gradient(@direction, @start-color, @end-color);
+}
+
+// 阴影效果
+.box-shadow(@x: 0, @y: 2px, @blur: 8px, @spread: 0, @color: rgba(0, 0, 0, 0.1)) {
+    box-shadow: @x @y @blur @spread @color;
+}
+
+// 滚动条样式
+.custom-scrollbar(@width: 10px, @track-color: #f1f1f1, @thumb-color: #888) {
+    &::-webkit-scrollbar {
+        width: @width;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: @track-color;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: @thumb-color;
+        border-radius: @width / 2;
+
+        &:hover {
+            background: darken(@thumb-color, 10%);
+        }
+    }
+}
+
+// 动画关键帧
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+// 使用动画的混合宏
+.fade-in(@duration: 0.3s) {
+    animation: fadeIn @duration ease-in-out;
+}
+
+.slide-in-up(@duration: 0.3s) {
+    animation: slideInUp @duration ease-out;
+}
+
+.pulse(@duration: 1.5s) {
+    animation: pulse @duration ease-in-out infinite;
+}
+
+// 现代动画关键帧
+@keyframes shimmer {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px currentColor; }
+    50% { box-shadow: 0 0 40px currentColor, 0 0 60px currentColor; }
+}
+
+@keyframes gradient-x {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes bounce-in {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); opacity: 1; }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slide-in-right {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes rotate-in {
+    from { transform: rotate(-180deg) scale(0); opacity: 0; }
+    to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+// 动画混合宏
+.bounce-in(@duration: 0.6s) {
+    animation: bounce-in @duration cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.slide-in-right(@duration: 0.5s) {
+    animation: slide-in-right @duration ease-out;
+}
+
+.rotate-in(@duration: 0.6s) {
+    animation: rotate-in @duration ease-out;
+}
+
+.animate-gradient(@size: 200% 200%, @duration: 3s) {
+    background-size: @size;
+    animation: gradient-x @duration ease infinite;
+}

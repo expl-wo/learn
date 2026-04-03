@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //   const obj = {
+      //     [Symbol.iterator]: function () {
+      //       return {
+      //         next: function () {
+      //           return {
+      //             value: 1,
+      //             done: true,
+      //           };
+      //         },
+      //       };
+      //     },
+      //   };
+      //   console.log(obj.next());
+
+      const list = [1, 2, 3, 4, 5];
+      const iterator = list[Symbol.iterator]();
+
+      console.log(list[Symbol.iterator], list);
+
+      console.log(iterator.next());
+
+      for (let item of iterator) {
+        console.log(item);
+      }
+    </script>
+  </body>
+</html>
