@@ -518,6 +518,10 @@ Array.from(arrayLike); // 类数组转数组
 Array.of(1, 2, 3);     // 创建数组
 arr.fill(0);           // 填充数组
 arr.copyWithin(1, 0);  // 复制数组内部元素
+
+// 会修改原数组的方法
+
+
 ```
 
 ### Date 类型

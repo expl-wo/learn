@@ -60,7 +60,7 @@ type User = {
 };
 
 // 交叉类型
-type Employee = Person & {
+type = Person & {
   department: string;
   salary: number;
 };
